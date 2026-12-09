@@ -87,3 +87,7 @@ ssh -R 8000:127.0.0.1:8000 root@<vm-ip>     # host firewall blocks VM->host; tun
 # VM (key in /data/tracerx/device.key, chmod 600)
 ./start.sh http://127.0.0.1:8000/edge/events/
 ```
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
