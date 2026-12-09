@@ -18,13 +18,15 @@ Before recording:
 cd ~/Desktop/TraceRx-Backend/pharm_serialization
 ALLOWED_HOSTS=127.0.0.1,localhost ../env/bin/python manage.py runserver 127.0.0.1:8000
 ssh -R 8000:127.0.0.1:8000 root@<vm-ip>          # pane A, keeps the tunnel open
-# VM: clean slate
-cd /data/tracerx && rm -f outbox.jsonl* *.log && ./start.sh http://127.0.0.1:8000/edge/events/
+# VM: fresh logs. Do NOT delete outbox.jsonl*: seq = byte offset, so a new outbox
+# reuses offsets the server already has and new events are silently de-duplicated away.
+cd /data/tracerx && rm -f *.log && ./start.sh http://127.0.0.1:8000/edge/events/
 # pane B
 while true; do clear; cat /dev/tracerx; sleep 1; done
 # pane C
-tail -f tempd.log syncd.log
+tail -f tempd.log
 ```
+Or run `./video-setup.sh <vm-ip>` on the host: it opens this whole layout in tmux.
 
 ## Shots
 

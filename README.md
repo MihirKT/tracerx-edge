@@ -1,6 +1,6 @@
 # TraceRx Edge
 
-Offline pharma pack verifier + cold-chain monitor on **QNX 8.0** (Raspberry Pi 5).
+Offline pharma pack verifier + cold-chain monitor on **QNX 8.0**. Runs on a QNX 8.0 x86_64 QEMU target; a Raspberry Pi 5 hardware layer is planned.
 Entry for the QNX Global Hackathon 2026 (deadline Dec 15 2026, 2:00 PM EST).
 
 - `scand` — reads GS1 DataMatrix scans, checks each pack offline:
@@ -50,7 +50,7 @@ echo 9.5 > sim_temp.txt                     # alarm fires after 3 s
 ```sh
 source ~/qnx800/qnxsdp-env.sh
 make qnx-x86     # QNX VM   -> build/qnx-x86_64/
-make qnx-pi      # Pi 5     -> build/qnx-aarch64le/
+make qnx-pi      # aarch64le (Pi 5) -> build/qnx-aarch64le/  (compiles; not yet run on hardware)
 ```
 
 ## QNX VM (host: ~/qnxvm, built with mkqnximage)
