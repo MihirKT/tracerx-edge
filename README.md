@@ -88,6 +88,12 @@ ssh -R 8000:127.0.0.1:8000 root@<vm-ip>     # host firewall blocks VM->host; tun
 ./start.sh http://127.0.0.1:8000/edge/events/
 ```
 
+## Screenshots
+
+![Architecture](docs/gallery/1-architecture.png)
+
+More in [docs/gallery/](docs/gallery/). Demo video: https://youtu.be/XnltZnCN9SE
+
 ## Codelab
 
 [codelab/](codelab/): a 45-minute tutorial that builds a minimal QNX 8.0 resource manager (`/dev/counter`) and a `MsgSend()` client, tested on QEMU.
