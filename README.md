@@ -88,6 +88,10 @@ ssh -R 8000:127.0.0.1:8000 root@<vm-ip>     # host firewall blocks VM->host; tun
 ./start.sh http://127.0.0.1:8000/edge/events/
 ```
 
+## Codelab
+
+[codelab/](codelab/): a 45-minute tutorial that builds a minimal QNX 8.0 resource manager (`/dev/counter`) and a `MsgSend()` client, tested on QEMU.
+
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE).

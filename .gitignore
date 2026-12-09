@@ -3,3 +3,6 @@ build/
 outbox.jsonl*
 sim_temp.txt
 video/out/
+codelab/counterd
+codelab/counter_add
+__pycache__/
