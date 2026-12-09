@@ -26,7 +26,10 @@ Plain C11 on **QNX SDP 8.0**, built with `qcc`, running on a QNX 8.0 x86_64 QEMU
 - **`syncd`**: uploads with the libcurl that ships in the QNX SDP. Each event's sequence number is its byte offset in the outbox; the server keeps `(device, seq)` unique, so a resent batch is a no-op. The offset is committed atomically (tmp + rename) only after HTTP 200.
 - **Backend:** a new `edge` app in our Django/DRF TraceRx backend: per-device API keys stored only as SHA-256 hashes, a validated ingest endpoint, idempotent writes.
 
-Hardware access sits behind one header (`hal.h`). In QEMU the scanner reads scans from stdin and the sensor reads a file, so the demo can drive them. Everything above that layer is the real code; a Raspberry Pi 5 layer (USB 2D scanner, I2C temperature sensor, GPIO LED/buzzer) is the next step.
+## Hardware: ready for Raspberry Pi 5
+The demo runs on QEMU. We didn't build the hardware version, but the code is laid out so that moving to a Raspberry Pi 5 on QNX 8.0 means writing one file. All hardware access goes through three functions in `src/hal.h`: `hal_scan_line()`, `hal_temp_c()` and `hal_alarm()`. `hal_sim.c` implements them for QEMU; a `hal_pi.c` would map them to a USB 2D barcode scanner, an SHT31/BME280 sensor through the QNX I2C resource manager, and an LED and buzzer on GPIO. The parser, verifier, alarm logic, outbox, sync and QNX IPC stay unchanged, and `make qnx-pi` already cross-compiles everything for aarch64le.
+
+Real hardware is where QNX pays off most: the few-millisecond I2C read sits inside a 1-second `SCHED_FIFO` period that doesn't drift under load; the scanner, I2C and GPIO drivers are user-space resource managers, so a failing driver can be restarted while the device keeps verifying and logging; and `/dev/tracerx` works the same, so a display or watchdog is just another small process.
 
 ## Where QNX is used (for reviewers)
 | File | QNX APIs |
@@ -59,6 +62,6 @@ The demo video shows it running on QNX 8.0: `pidin` listing the processes, `cat 
 QNX message passing makes "talk to a driver" and "talk to another process" the same thing. A device file turned out to be the most natural status API we could have picked.
 
 ## What's next
-- A Raspberry Pi 5 hardware layer: real 2D scanner, I2C temperature sensor, LED and buzzer.
+- A field pilot on Raspberry Pi 5 with a real 2D scanner, I2C temperature sensor, LED and buzzer.
 - Signed registry and recall updates pushed from TraceRx.
 - TLS with pinned certificates and a tamper-evident outbox.
